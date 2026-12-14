@@ -1,0 +1,139 @@
+
+#include <stdio.h>
+
+float calculateBill(int units)
+{
+    float amount;
+
+    if (units <= 100)
+        amount = units * 1.50;
+
+    else if (units <= 200)
+        amount = (100 * 1.50) +
+                 (units - 100) * 2.50;
+
+    else if (units <= 300)
+        amount = (100 * 1.50) +
+                 (100 * 2.50) +
+                 (units - 200) * 4.00;
+
+    else
+        amount = (100 * 1.50) +
+                 (100 * 2.50) +
+                 (100 * 4.00) +
+                 (units - 300) * 5.00;
+
+    return amount + 50;
+}
+
+int main()
+{
+    int consumerNo, units;
+    int choice, count = 0;
+    int i = 1;
+    float billAmount, totalAmount = 0;
+    char name[50];
+
+    do
+    {
+        printf("\n====================================");
+        printf("\n   ELECTRICITY BILL MANAGEMENT");
+        printf("\n====================================");
+
+        printf("\n1. Calculate Electricity Bill");
+        printf("\n2. View Bill Details");
+        printf("\n3. Calculate Multiple Bills");
+        printf("\n4. Exit");
+
+        printf("\nEnter your choice: ");
+        scanf("%d", &choice);
+
+        switch(choice)
+        {
+            case 1:
+
+                printf("\nEnter Consumer Number: ");
+                scanf("%d", &consumerNo);
+
+                printf("Enter Consumer Name: ");
+                scanf("%s", name);
+
+                printf("Enter Units Consumed: ");
+                scanf("%d", &units);
+
+                if(units < 0)
+                {
+                    printf("\nInvalid Units!");
+                }
+                else
+                {
+                    billAmount = calculateBill(units);
+                    totalAmount = totalAmount + billAmount;
+                    count++;
+
+                    printf("\n------ ELECTRICITY BILL ------");
+                    printf("\nConsumer Number : %d", consumerNo);
+                    printf("\nConsumer Name   : %s", name);
+                    printf("\nUnits Consumed  : %d", units);
+                    printf("\nFixed Charge    : Rs. 50.00");
+                    printf("\nTotal Bill      : Rs. %.2f",
+                           billAmount);
+                }
+                break;
+
+            case 2:
+
+                printf("\nTotal Bills Calculated: %d", count);
+                printf("\nTotal Amount: Rs. %.2f",
+                       totalAmount);
+                break;
+
+            case 3:
+
+                printf("\nEnter number of consumers: ");
+                scanf("%d", &count);
+
+                totalAmount = 0;
+                i = 1;
+
+                while(i <= count)
+                {
+                    printf("\nEnter units for consumer %d: ", i);
+                    scanf("%d", &units);
+
+                    if(units >= 0)
+                    {
+                        billAmount = calculateBill(units);
+
+                        printf("Bill Amount: Rs. %.2f\n",
+                               billAmount);
+
+                        totalAmount += billAmount;
+                    }
+                    else
+                    {
+                        printf("Invalid Units!\n");
+                    }
+
+                    i++;
+                }
+
+                printf("\nTotal Collection = Rs. %.2f",
+                       totalAmount);
+                break;
+
+            case 4:
+
+                printf("\nThank You!");
+                printf("\nProgram Terminated.");
+                break;
+
+            default:
+
+                printf("\nInvalid Choice!");
+        }
+
+    } while(choice != 4);
+
+    return 0;
+}
